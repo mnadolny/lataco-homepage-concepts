@@ -151,7 +151,7 @@ SIGN_1 = f"""<header class="sign">
         <p class="dek">{DEK}</p>
       </div>
       <div class="sign__strip">
-        <p class="sign__by"><b>By {AUTHOR}</b><time datetime="2026-09-28">{DATE}</time><span>{READ} minute read</span></p>
+        <p class="sign__by"><b>By {AUTHOR}</b><time datetime="2026-09-28">{DATE}</time></p>
         <p class="tools"><a href="#">Share</a><a href="#">Copy link</a></p>
       </div>
     </header>"""
@@ -201,7 +201,7 @@ HERO_2 = f"""
       <h1 class="hed">{HED}</h1>
       <p class="dek">{DEK}</p>
       <div class="wall__meta">
-        <p class="wall__by"><b>By {AUTHOR}</b><time datetime="2026-09-28">{DATE}</time>, {READ} minute read</p>
+        <p class="wall__by"><b>By {AUTHOR}</b><time datetime="2026-09-28">{DATE}</time></p>
         <p class="tools"><a href="#">Share</a><a href="#">Copy link</a></p>
       </div>
     </div>
