@@ -67,11 +67,12 @@ h1, h2, h3, p { margin: 0; }
 .stories .story:nth-child(1) img, .explore .story:nth-child(1) img { object-position: 50% 30%; }
 
 /* ---------- 1. Masthead fascia ---------- */
-.masthead { --g: var(--red); color: var(--cream); }
+/* comal (near-black) masthead, chosen over red in the 2026-12 feedback round; a hairline splits it from the nav strip */
+.masthead { --g: var(--comal); color: var(--cream); box-shadow: inset 0 -1px 0 var(--cream-rule); }
 .masthead__in { height: 200px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
 .masthead__tag { font: italic 700 18px/1.3 var(--sutro); }
 .masthead__tag span { display: block; }
-.masthead .logo { width: 560px; margin: -41px 0 -82px; left: 18px; /* optically center the inked area of the mask */ --logo-fill: var(--cream); --logo-line: var(--comal); }
+.masthead .logo { width: 560px; margin: -41px 0 -82px; left: 18px; /* optically center the inked area of the mask */ --logo-fill: var(--mus); --logo-line: var(--red); }
 .join-card { justify-self: end; display: block; background: var(--mus); color: var(--comal); padding: 14px 22px 15px; text-align: center; font: 800 26px/1 var(--sutro); letter-spacing: -0.005em; transition: background .15s ease; }
 .join-card:hover { background: var(--cream); }
 
@@ -87,7 +88,8 @@ h1, h2, h3, p { margin: 0; }
 /* ---------- 2. Hero shop window ---------- */
 /* v2: the sign hangs from the left column instead of the center, overlapping the photo by 205px */
 .hero { padding-bottom: 14px; }
-.hero__img { width: 100%; height: 800px; object-fit: cover; object-position: 50% 72%; }
+.hero__photo { overflow: hidden; background: var(--comal); }
+.hero__img { width: 100%; height: 800px; object-fit: cover; object-position: 50% 72%; transform-origin: 62% 60%; }
 .hero__hang { position: relative; z-index: 2; margin-top: -205px; }
 .hero__sign { width: calc(var(--col) * 7 + 152px); background: var(--mus); padding: 28px 36px 32px; transform-origin: 50% 0; }
 .hero__sign .kicker { margin-bottom: 12px; }
@@ -240,6 +242,14 @@ h1, h2, h3, p { margin: 0; }
 .nl button:hover { background: var(--cream); }
 .foot__base { margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--cream-rule); display: flex; justify-content: space-between; font: 700 13px/1.4 var(--sans); color: var(--cream-muted); }
 
+/* ---------- Page-load motion, borrowed from Version A: the photo settles, the sign rises into place ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__img { animation: settle 1.4s cubic-bezier(.22,.61,.24,1) both; }
+  .hero__sign { animation: rise 1s cubic-bezier(.2,.7,.2,1) .35s both; }
+  @keyframes settle { from { transform: scale(1.06); } to { transform: scale(1); } }
+  @keyframes rise { from { transform: translateY(48px); } to { transform: none; } }
+}
+
 /* ---------- Narrow fallback ---------- */
 @media (max-width: 1200px) {
   .hero__sign .hed { font-size: 46px; }
@@ -247,63 +257,138 @@ h1, h2, h3, p { margin: 0; }
 }
 @media (max-width: 900px) {
   .wrap { width: calc(100% - 40px); }
-  .grid { grid-template-columns: 1fr; row-gap: 48px; }
+  .grid { grid-template-columns: 1fr; row-gap: 32px; }
   .grid > * { grid-column: 1 / -1 !important; }
-  .masthead__in { height: auto; grid-template-columns: 1fr; justify-items: center; gap: 14px; padding: 26px 0 28px; text-align: center; }
-  /* wrap between phrases, never inside one, so "Los Angeles." stays together */
-  .masthead__tag { font-size: 16px; }
-  .masthead__tag span { display: inline; white-space: nowrap; }
-  /* trim the mask's empty top/bottom as a share of the logo's own width (plain % would track the container and overshoot once the logo caps at 420px) */
-  .masthead .logo { --lw: min(420px, 100%); width: var(--lw); margin: calc(var(--lw) * -.1) 0 calc(var(--lw) * -.12); }
-  .join-card { justify-self: center; font-size: 22px; padding: 12px 20px 13px; }
-  /* two full-width rows: sections, then search / log in / date, split by a hairline */
-  .navstrip .wrap { height: auto; flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
-  .navstrip ul { justify-content: space-between; gap: 0; padding: 16px 0 14px; }
-  .navstrip__util { justify-content: space-between; gap: 0; height: 48px; border-top: 1px solid var(--cream-rule); }
-  .search { margin: 0 0 0 -10px; }
-  .hero__img { height: 420px; }
-  .hero__hang { margin-top: -80px; }
-  .hero__sign { width: auto; padding: 26px 24px 28px; }
-  .hero__sign .hed { font-size: 38px; }
-  .fascia__in { min-height: 0; padding: 28px 0 24px; text-align: center; }
-  /* section bodies start close under their sign */
-  .tacos, .guides__body, .members__body { padding-top: 16px; }
+
+  /* Masthead: one row, logo left and Join right. The tagline lives on in the footer. */
+  .masthead__in { height: auto; grid-template-columns: 1fr auto; gap: 12px; padding: 14px 0; }
+  .masthead__tag { display: none; }
+  /* margins trim the mask's empty canvas (ink spans x 0-94%, y 19-61% of the 1200 x 447 PNG) */
+  .masthead .logo { --lw: min(200px, 54vw); width: var(--lw); left: 0; margin: calc(var(--lw) * -.072) calc(var(--lw) * -.064) calc(var(--lw) * -.147) 0; }
+  .join-card { font-size: 17px; padding: 10px 13px 11px; white-space: nowrap; }
+  /* Nav: one row, sections scroll sideways, search + log in pinned right */
+  .navstrip .wrap { height: 48px; gap: 14px; }
+  .navstrip ul { flex: 1; min-width: 0; gap: 22px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; height: 100%; align-items: center;
+    -webkit-mask: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 28px), transparent); padding-right: 24px; }
+  .navstrip ul::-webkit-scrollbar { display: none; }
+  .navstrip a { font-size: 14px; }
+  .navstrip__util { gap: 10px; font-size: 13px; }
+  .navstrip__util time, .hide-sm { display: none; }
+  .search { margin: 0 -6px 0 0; order: 2; }
+  .show-sm { display: inline; }
+
+  /* Hero */
+  .hero { padding-bottom: 0; }
+  .hero__img { height: min(76vw, 420px); }
+  .hero__hang { margin-top: -48px; }
+  .hero__sign { width: auto; padding: 20px 20px 22px; }
+  .hero__sign .kicker { font-size: 16px; margin-bottom: 8px; }
+  .hero__sign .hed { font-size: 31px; line-height: 1.02; }
+  .hero__sign .dek { font-size: 16px; margin-top: 10px; }
+  .hero__sign .by { margin-top: 10px; font-size: 13px; }
+
+  /* Secondary stories become compact rows: text left, thumbnail right, hairline between */
+  .stories .grid, .side, .row3, .explore .grid { row-gap: 0; gap: 0; }
+  .row3 { margin-top: 0; }
+  .stories .story a, .side .story a, .row3 .story a, .explore .story a {
+    display: grid; grid-template-columns: minmax(0, 1fr) 108px; grid-template-rows: auto auto 1fr; column-gap: 16px; align-items: start; padding: 18px 0; }
+  .stories .story + .story, .side .story, .row3 .story, .explore .story + .story { border-top: 1px solid rgba(27, 23, 20, .16); }
+  .stories .window, .side .window, .row3 .window, .explore .window { grid-column: 2; grid-row: 1 / 4; margin: 0; --h: 84px; }
+  .stories .kicker, .side .kicker, .row3 .kicker, .explore .kicker { font-size: 14px; margin-bottom: 4px; }
+  .stories .hed, .side .hed, .row3 .hed, .explore .hed { font-size: 19px; line-height: 1.08; }
+  .stories .by, .side .by, .row3 .by, .explore .by { font-size: 13px; margin-top: 6px; }
+  .stories { padding: 34px 0 28px; }
+  .stories__all { margin-bottom: 4px; font-size: 13px; }
+
+  .fascia__in { min-height: 0; padding: 22px 0 18px; gap: 4px; text-align: center; }
+  .fascia__link { font-size: 14px; }
   .fascia__link--end { align-self: center; }
   .f-mus { --sign: 17vw; } .f-nop { --sign: 14.5vw; } .f-dod { --sign: 10.6vw; } .f-red { --sign: 10.6vw; }
   /* EXPLORE L.A. breaks after EXPLORE so it sets at the same size as MEMBERS; the chroma layers wrap the same way */
   .f-red .chroma { white-space: normal; }
-  .f-red .fascia__in { gap: 14px; }
+  .f-red .fascia__in { gap: 10px; }
   .nb { white-space: normal; }
-  .stories { padding-top: 48px; }
-  .board__in { padding: 36px 24px; }
-  .board__head { font-size: 9.5vw; text-align: center; }
+
+  /* Latest board runs edge to edge so the photos get the width back */
+  .latest { padding: 0 0 36px; }
+  .latest .wrap { width: 100%; }
+  .board { padding: 8px; }
+  .board__in { padding: 26px 16px 8px; gap: 22px; }
+  .board__head { font-size: 10.4vw; text-align: center; }
   .board__head .chroma { white-space: normal; }
-  .tier__name { font-size: 34px; }
-  .lowrider__sign .hed { font-size: 38px; }
-  .mlead { grid-template-columns: 1fr; gap: 20px; }
-  .mlead__pic { height: 240px; }
-  .mlead__hed { font-size: 32px; }
+  .board__sub { font-size: 16px; margin-top: 8px; }
+  .mlead { grid-template-columns: 1fr; gap: 16px; }
+  .mlead__pic { height: 52vw; }
+  .mlead .mkick { font-size: 15px; margin-bottom: 6px; }
+  .mlead__hed { font-size: 28px; }
+  .mlead__dek { font-size: 16px; margin-top: 8px; }
   .mrows { grid-template-columns: 1fr; }
-  /* text first, thumbnail on the right */
-  .mrows a { grid-template-columns: 1fr 112px; gap: 16px; }
-  .mrows img { width: 112px; height: 84px; order: 2; }
-  .mrows .mmeta { flex-wrap: wrap; column-gap: 12px; row-gap: 2px; }
+  .mrows a { grid-template-columns: 1fr 96px; gap: 14px; padding: 16px 0; }
+  .mrows img { width: 96px; height: 72px; order: 2; }
+  .mrows .mkick { font-size: 14px; margin-bottom: 4px; }
+  .mrows .mhed { font-size: 18px; }
+  .mrows .mmeta { flex-wrap: wrap; column-gap: 12px; row-gap: 2px; margin-top: 8px; font-size: 13px; }
   .mrows .mmeta > * { white-space: nowrap; }
-  .mrows .mhed { font-size: 20px; }
-  .feature .window { --h: 320px; }
-  .feature__tag { margin: -40px 12px 0; }
-  .feature__tag .hed { font-size: 32px; }
-  .gcard { margin-top: 40px; }
-  .star { right: -8px; width: 130px; height: 130px; }
-  .star__in b { font-size: 58px; }
-  .mboard__in { padding: 32px 24px; }
-  .lowrider > img { height: 460px; }
-  .lowrider .wrap { position: static; margin-top: -60px; }
-  .lowrider__sign { width: auto; }
-  .explore { padding-top: 64px; }
+
+  /* Tacos */
+  .tacos { padding: 8px 0 32px; }
+  .feature { margin-bottom: 8px; }
+  .feature .window { --h: 62vw; }
+  .feature__tag { margin: -36px 10px 0; padding: 18px 18px 20px; }
+  .feature__tag .kicker { font-size: 15px; margin-bottom: 6px; }
+  .feature__tag .hed { font-size: 25px; }
+  .feature__tag .dek { font-size: 15px; margin-top: 8px; }
+  .feature__tag .by { font-size: 13px; margin-top: 8px; }
+
+  /* Guides: a sideways carousel instead of four full-width cards */
+  .guides__body { padding: 0 0 36px; }
+  .guides__body .wrap { width: 100%; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px;
+    padding: 40px 20px 8px; scrollbar-width: none; }
+  .guides__body .wrap::-webkit-scrollbar { display: none; }
+  .gcard { flex: 0 0 min(72vw, 300px); scroll-snap-align: start; margin: 0; }
+  .gcard img { height: 170px; }
+  .gcard__txt { padding: 14px 16px 18px; }
+  .gcard .hed { font-size: 22px; }
+  .gcard .by { font-size: 13px; margin-top: 6px; }
+  .star { top: -34px; right: -6px; width: 104px; height: 104px; filter: drop-shadow(3px 3px 0 var(--comal)); }
+  .star__in small { font-size: 14px; }
+  .star__in b { font-size: 46px; }
+
+  /* Members */
+  .members__body { padding: 4px 0 40px; row-gap: 24px; }
+  .mcard-wrap { padding: 8px 6px; }
+  .mboard { padding: 8px; }
+  .mboard__in { padding: 24px 18px 26px; }
+  .mboard h3 { font-size: 28px; }
+  .mboard h3 + p, .tier p { font-size: 15px; }
+  .tier { margin-top: 22px; }
+  .tier + .tier { padding-top: 22px; }
+  .tier__name { font-size: 30px; }
+  .tier .price { font-size: 19px; }
+  .tier .btn { margin-top: 14px; }
+
+  /* Explore */
+  .lowrider > img { height: 76vw; }
+  .lowrider .wrap { position: static; margin-top: -48px; }
+  .lowrider__sign { width: auto; padding: 20px 20px 22px; }
+  .lowrider__sign .kicker { font-size: 15px; margin-bottom: 6px; }
+  .lowrider__sign .hed { font-size: 31px; }
+  .lowrider__sign .dek { font-size: 15px; margin-top: 8px; }
+  .lowrider__sign .by { font-size: 13px; margin-top: 8px; }
+  .explore { padding: 12px 0 40px; }
+
+  /* Footer */
+  .foot__in { padding: 44px 0 28px; }
+  .foot__top { row-gap: 32px; }
+  .stacked { width: 170px; }
+  .foot__mark p { font-size: 16px; margin-top: 14px; }
   .foot__cols { grid-template-columns: 1fr 1fr; }
-  .foot__base { flex-direction: column; gap: 6px; }
+  .foot__mag { gap: 16px; margin-bottom: 28px; }
+  .foot__mag img { width: 84px; height: 84px; }
+  .foot__mag b { font-size: 20px; }
+  .foot__base { margin-top: 36px; flex-direction: column; gap: 6px; }
 }
+@media (min-width: 901px) { .show-sm { display: none; } }
 </style>
 </head>
 <body>
@@ -325,7 +410,7 @@ h1, h2, h3, p { margin: 0; }
     </ul>
     <div class="navstrip__util">
       <a class="search" href="#" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
-      <a href="#">Member log in</a>
+      <a href="#"><span class="hide-sm">Member log in</span><span class="show-sm">Log in</span></a>
       <time datetime="2026-10-10">Saturday, October 10</time>
     </div>
   </div>
@@ -335,7 +420,7 @@ h1, h2, h3, p { margin: 0; }
 
 <!-- 2. Hero shop window -->
 <section class="hero" aria-label="Top story">
-  <img class="hero__img" src="img/lead.jpg" alt="A taquero in a ball cap shaves meat from a glowing trompo at a street stand at night.">
+  <div class="hero__photo"><img class="hero__img" src="img/lead.jpg" alt="A taquero in a ball cap shaves meat from a glowing trompo at a street stand at night."></div>
   <div class="hero__hang wrap">
     <article class="hero__sign story">
       <a href="article-1.html">
