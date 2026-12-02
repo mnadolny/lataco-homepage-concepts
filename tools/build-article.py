@@ -36,11 +36,11 @@ h1, h2, h3, p, figure, blockquote { margin: 0; }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
 
 /* ---------- Compact article masthead (the homepage fascia at about half height) ---------- */
-.masthead { background: var(--red); color: var(--cream); }
+.masthead { background: var(--comal); color: var(--cream); box-shadow: inset 0 -1px 0 rgba(255, 244, 220, .18); } /* comal header to match homepage B */
 .masthead__in { height: 112px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
 .masthead__tag { font: italic 700 15px/1.3 var(--sutro); }
 .masthead__tag span { display: block; }
-.masthead .logo { width: 320px; margin: -23px 0 -47px; left: 10px; --logo-fill: var(--cream); --logo-line: var(--comal); }
+.masthead .logo { width: 320px; margin: -23px 0 -47px; left: 10px; --logo-fill: var(--mus); --logo-line: var(--red); }
 .join-card { justify-self: end; display: block; background: var(--mus); color: var(--comal); padding: 11px 18px 12px; font: 800 20px/1 var(--sutro); transition: background .15s ease; }
 .join-card:hover { background: var(--cream); }
 .navstrip { background: var(--comal); color: var(--cream); }
@@ -93,8 +93,8 @@ h1, h2, h3, p, figure, blockquote { margin: 0; }
   .grid > * { grid-column: 1 / -1 !important; }
   .masthead__in { height: auto; grid-template-columns: 1fr auto; padding: 14px 0; }
   .masthead__tag { display: none; }
-  .masthead .logo { width: 200px; margin: -14px 0 -29px; left: 0; }
-  .join-card { font-size: 16px; padding: 9px 12px; }
+  .masthead .logo { width: min(190px, 50vw); margin: -14px -12px -28px 0; left: 0; }
+  .join-card { font-size: 16px; padding: 9px 12px; white-space: nowrap; }
   .navstrip ul { gap: 20px; } .navstrip__util { display: none; }
   .article { padding: 36px 0 64px; }
   .body { padding-left: 0; }
@@ -388,10 +388,11 @@ FULL_CSS = r"""
 .body .inline { max-width: none; margin: 48px 0 48px calc(-1 * var(--indent)); }
 .inline img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .inline .cap { margin-top: 10px; }
-/* pull quotes: a chromatic quote mark (68 x 51 ink) sits on the measure's left edge above the quote.
-   left/top offset the glyph's side bearing and ascent so the ink lands at 0, 7px, as in Figma. */
-.body .pq { position: relative; margin: 24px 0 52px; padding-top: 84px; }
-.pq__mark { position: absolute; left: -5px; top: -12px; font-size: 118px; line-height: 1; --c-fill: var(--mus); --c-primary: var(--red); --c-inline: var(--cream); }
+/* pull quotes: a chromatic quote mark (68 x 51 ink) hangs off the first line, breaking out of the story
+   container into the page margin (ink 24px left of the quote, 52px past the container edge; the margin is >= 60).
+   left/top offset the glyph's side bearing and ascent. On mobile there's no margin, so it stacks above again. */
+.body .pq { position: relative; margin: 48px 0 52px; }
+.pq__mark { position: absolute; left: -97px; top: -16px; font-size: 118px; line-height: 1; --c-fill: var(--mus); --c-primary: var(--red); --c-inline: var(--cream); }
 .pq__mark .chroma > span { display: block; }
 .body .pq blockquote { margin: 0; padding: 0; border: 0; }
 .body .pq blockquote p { font: italic 700 40px/1.16 var(--sutro); letter-spacing: -0.008em; margin: 0; text-wrap: balance; }
@@ -465,6 +466,8 @@ FULL_CSS = r"""
 
 @media (max-width: 900px) {
   .body .inline, .body .member { margin-left: 0; }
+  .body .pq { margin-top: 24px; padding-top: 84px; }
+  .pq__mark { left: -5px; top: -12px; }
   .body .pq blockquote p { font-size: 28px; }
   .member__in { padding: 24px 20px 26px; }
   .body .member__hed { font-size: 27px; }
